@@ -25,9 +25,10 @@
           # script stays the tree's, byte for byte.
           dontPatchShebangs = true;
           installPhase = ''
-            mkdir --parents $out/bin $out/share/kfragments
+            mkdir --parents $out/bin $out/share/kfragments $out/nix-support
             cp --recursive kernel defconfigs scripts $out/share/kfragments
             ln --symbolic ../share/kfragments/scripts/verify_config.sh $out/bin/verify_config.sh
+            echo "export KFRAGMENTS_PATH=$out/share/kfragments" > $out/nix-support/setup-hook
           '';
         };
         default = self.packages.${pkgs.stdenv.hostPlatform.system}.kfragments;
